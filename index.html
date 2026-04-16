@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimizer (Flipped)</title>
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            padding-bottom: 70px;
+            box-sizing: border-box;
+            min-height: 100vh;
+            /* Flips the entire site horizontally */
+            transform: scaleX(-1);
+        }
+
+        #main-wrapper {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        @media (min-width: 900px) {
+            #main-wrapper {
+                justify-content: flex-start;
+                padding-left: 0;
+            }
+        }
+
+        #version-wrapper {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 0.9em;
+            color: #606770;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        #app-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            flex: 0 0 auto;
+            position: relative;
+        }
+
+        h1 {
+            color: #1c1e21;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+
+        #upload-area {
+            border: 2px dashed #dddfe2;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
+        
+        #upload-area p { margin: 0; font-weight: 600; color: #606770; }
+        
+        .toggles-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .toggle-option { display: flex; align-items: center; }
+        .toggle-option label { margin: 0 0 0 8px; font-weight: normal; color: #1c1e21; }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .dummy-btn {
+            flex-grow: 1;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: bold;
+            color: #050505;
+            background-color: #e4e6eb;
+            text-align: center;
+            user-select: none;
+        }
+        
+        .btn-primary { background-color: #1877f2; color: white; }
+
+        .tutorial-container { text-align: left; margin-top: 25px; border-top: 1px solid #e4e6eb; padding-top: 15px; }
+        .tutorial-header { font-weight: bold; color: #606770; margin-bottom: 10px; }
+        .step-item { margin-bottom: 10px; font-size: 0.9em; color: #606770; line-height: 1.4; }
+
+        #app-footer {
+            position: fixed; bottom: 0; left: 0; width: 100%; background-color: #909090; padding: 12px 0;
+            display: flex; justify-content: space-around; align-items: center; z-index: 2000;
+        }
+        .footer-link { color: #000; font-weight: bold; text-decoration: underline; font-size: 1em; }
+
+        /* --- Easter Egg Overlay & Modal --- */
+        #easter-egg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.65); /* Darkens the background */
+            z-index: 3000; /* Puts it above everything else */
+        }
+
+        #easter-egg-modal {
+            position: absolute;
+            top: 25%; /* Places it 3:4 from the bottom (25% down from the top) */
+            left: 50%;
+            /* translateX centers it, scaleX(-1) un-flips the text so it reads normally */
+            transform: translateX(-50%) scaleX(-1);
+            background: #ffffff;
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            width: 90%;
+            max-width: 380px;
+        }
+
+        #easter-egg-modal h2 {
+            margin: 0 0 10px 0;
+            color: #1c1e21;
+            font-size: 1.35em;
+        }
+
+        #easter-egg-modal p {
+            margin: 0;
+            color: #606770;
+            font-size: 1.05em;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="version-wrapper">
+        <span>❌☁</span>
+        <span style="opacity: 0.7;">v109 (Static)</span>
+    </div>
+
+    <div id="main-wrapper">
+        <div id="app-container">
+            <h1>Optimizer</h1>
+            
+            <div id="upload-area">
+                <p>Upload functionality disabled</p>
+            </div>
+
+            <div class="action-buttons">
+                <div class="dummy-btn">Customize Entries</div>
+                <div class="dummy-btn btn-primary">⠀⠀⠀Print⠀⠀⠀</div>
+            </div>
+            
+            <div class="toggles-grid">
+                <div class="toggle-option">
+                    <input type="checkbox" checked disabled>
+                    <label>Isolate Apple Devices</label>
+                </div>
+                <div class="toggle-option">
+                    <input type="checkbox" checked disabled>
+                    <label>Show likely EDLPs</label>
+                </div>
+                <div class="toggle-option">
+                    <input type="checkbox" disabled>
+                    <label>Add comments</label>
+                </div>
+                <div class="toggle-option">
+                    <input type="checkbox" disabled>
+                    <label>Show wearables</label>
+                </div>
+            </div>
+
+            <div class="tutorial-container">
+                <div class="tutorial-header">Quick Guide</div>
+                <div class="step-item">1. Download inventory PDFs from WARP.</div>
+                <div class="step-item">2. Upload them to the Optimizer tool.</div>
+                <div class="step-item">3. Customize and print your report.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="app-footer">
+        <div class="footer-link">About</div>
+        <div class="footer-link">Terms</div>
+        <div class="footer-link">Privacy</div>
+    </footer>
+
+    <div id="easter-egg-overlay">
+        <div id="easter-egg-modal">
+            <h2>Looks like things got backwards.</h2>
+            <p>Try typing the URL properly next time.</p>
+        </div>
+    </div>
+
+</body>
+</html>
